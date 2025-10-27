@@ -13,15 +13,32 @@ A CLI tool for managing NixOS configurations with automatic Git versioning and f
 
 ## Installation
 
+### Using Nix Flakes (Recommended)
+
+```bash
+# Install to your profile
+nix profile install github:yourusername/nixos-config-manager
+
+# Or run directly without installation
+nix run github:yourusername/nixos-config-manager -- install firefox
+```
+
+### Using Cargo
+
 ```bash
 # Clone the repository
 git clone https://github.com/yourusername/nixos-config-manager
 cd nixos-config-manager
 
+# Enter development environment (with Nix)
+nix develop
+
 # Build and install
 cargo build --release
 sudo cp target/release/ncm /usr/local/bin/
 ```
+
+See [FLAKE_USAGE.md](FLAKE_USAGE.md) for detailed Nix flake instructions.
 
 ## Usage
 
